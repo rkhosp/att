@@ -1,0 +1,6 @@
+{
+  "name": "ระบบบันทึกเวลาเข้า-ออกงาน รพ.ร้องกวาง",
+  "description": "ระบบตรวจสอบการเข้า-ออกงาน (Time Attendance) โรงพยาบาลร้องกวาง พร้อมการสลับโหมด Morning และ Alltime จัดการบุคลากร นำเข้าไฟล์ และตั้งค่าเครื่องสแกนนิ้ว",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

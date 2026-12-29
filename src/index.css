@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --glass-rgb: 255, 255, 255;
+  --glass-alpha: 0.30;
+  --glass-subtle-alpha: 0.255;
+  --glass-modal-alpha: 0.37;
+  --glass-blur: 18px;
+  --glass-border-alpha: 0.65;
+  --rk-header-h: 82px;
+}
+
+.dark {
+  --glass-rgb: 15, 23, 42;
+  --glass-border-alpha: 0.22;
+}
+
+@layer base {
+  body {
+    font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #eff6ff;
+    color: #0f172a;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    background-color: #020617;
+    color: #f8fafc;
+  }
+
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .dark select,
+  .dark textarea {
+    background-color: rgba(15, 23, 42, 0.82);
+    border-color: rgba(148, 163, 184, 0.32);
+    color: #f8fafc;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #94a3b8;
+  }
+
+  .dark option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+
+  .font-mono-tabular {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liquid Glass Ambient Blue-Sky Backdrop */
+.rk-ambient-bg {
+  background-color: #eff6ff;
+  background-image:
+    radial-gradient(at 8% 12%, rgba(56, 189, 248, 0.32) 0px, transparent 48%),
+    radial-gradient(at 88% 10%, rgba(37, 99, 235, 0.24) 0px, transparent 50%),
+    radial-gradient(at 50% 88%, rgba(14, 165, 233, 0.22) 0px, transparent 52%),
+    linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #dbeafe 100%);
+  background-attachment: fixed;
+}
+
+.dark .rk-ambient-bg {
+  background-color: #020617;
+  background-image:
+    radial-gradient(at 10% 12%, rgba(14, 165, 233, 0.24) 0px, transparent 48%),
+    radial-gradient(at 88% 14%, rgba(37, 99, 235, 0.28) 0px, transparent 50%),
+    radial-gradient(at 52% 90%, rgba(56, 189, 248, 0.16) 0px, transparent 52%),
+    linear-gradient(135deg, #020617 0%, #09132b 50%, #0b1a38 100%);
+  background-attachment: fixed;
+}
+
+/* Liquid Glass Surfaces controlled dynamically by --glass-* (0% opaque to 100% transparent, default 70% transparency) */
+.glass-panel {
+  background: rgba(var(--glass-rgb), var(--glass-alpha));
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+  box-shadow:
+    0 8px 32px rgba(29, 78, 216, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.dark .glass-panel {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow:
+    0 10px 36px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-subtle {
+  background: rgba(var(--glass-rgb), var(--glass-subtle-alpha));
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.72)) saturate(150%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.72)) saturate(150%);
+  border: 1px solid rgba(191, 219, 254, 0.6);
+}
+
+.dark .glass-subtle {
+  border: 1px solid rgba(96, 165, 250, 0.26);
+}
+
+.glass-modal {
+  background: rgba(var(--glass-rgb), var(--glass-modal-alpha));
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.25)) saturate(175%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.25)) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.dark .glass-modal {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Floating Bottom-Right Selection Popup: 40% frosted blur at rest -> 15% crisp blur on hover / hold */
+.glass-action-popup {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 12px 40px rgba(30, 64, 175, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: background-color 180ms ease, backdrop-filter 180ms ease, -webkit-backdrop-filter 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.glass-action-popup:hover {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(3.5px) saturate(180%);
+  -webkit-backdrop-filter: blur(3.5px) saturate(180%);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow:
+    0 16px 44px rgba(29, 78, 216, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-action-popup:active,
+.glass-action-popup.is-pressed {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(2px) saturate(190%);
+  -webkit-backdrop-filter: blur(2px) saturate(190%);
+  border-color: rgba(37, 99, 235, 0.65);
+}
+
+.dark .glass-action-popup {
+  background: rgba(15, 23, 42, 0.44);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow:
+    0 12px 40px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark .glass-action-popup:hover {
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(3.5px) saturate(180%);
+  -webkit-backdrop-filter: blur(3.5px) saturate(180%);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+.dark .glass-action-popup:active,
+.dark .glass-action-popup.is-pressed {
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(2px) saturate(190%);
+  -webkit-backdrop-filter: blur(2px) saturate(190%);
+}
+
+/* Top Header Animated Sky Keyframes (Morning Sun & Clouds / Alltime Sunset, Moon & Stars) */
+@keyframes rk-cloud-drift-slow {
+  0% {
+    transform: translateX(-18%);
+  }
+  100% {
+    transform: translateX(118%);
+  }
+}
+
+@keyframes rk-cloud-drift-med {
+  0% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(115%);
+  }
+}
+
+@keyframes rk-sun-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.07) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes rk-sunset-cycle {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.88;
+  }
+  45% {
+    transform: translateY(16px) scale(0.92);
+    opacity: 0.25;
+  }
+  70% {
+    transform: translateY(18px) scale(0.9);
+    opacity: 0.15;
+  }
+}
+
+@keyframes rk-moon-cycle {
+  0%, 100% {
+    transform: translateY(12px) scale(0.88);
+    opacity: 0.22;
+  }
+  45%, 75% {
+    transform: translateY(-2px) scale(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes rk-star-twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes rk-ribbon-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes rk-shooting-star {
+  0% {
+    transform: translate(-120px, -8px) rotate(12deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  32% {
+    transform: translate(110vw, 18px) rotate(12deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(110vw, 18px) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rk-bird-drift {
+  0% {
+    transform: translateX(-60px) translateY(0px);
+  }
+  25% {
+    transform: translateX(25vw) translateY(-3px);
+  }
+  50% {
+    transform: translateX(52vw) translateY(2px);
+  }
+  75% {
+    transform: translateX(78vw) translateY(-2px);
+  }
+  100% {
+    transform: translateX(108vw) translateY(0px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: rk-cloud-drift-slow 32s linear infinite;
+}
+
+.animate-cloud-med {
+  animation: rk-cloud-drift-med 22s linear infinite;
+  animation-delay: -9s;
+}
+
+.animate-sun-pulse {
+  animation: rk-sun-pulse 26s linear infinite;
+}
+
+.animate-sunset-cycle {
+  animation: rk-sunset-cycle 14s ease-in-out infinite;
+}
+
+.animate-moon-cycle {
+  animation: rk-moon-cycle 14s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: rk-star-twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-ribbon-sky {
+  background-size: 220% 220%;
+  animation: rk-ribbon-shimmer 14s ease-in-out infinite;
+}
+
+.animate-shooting-star {
+  animation: rk-shooting-star 9s ease-out infinite;
+}
+
+.animate-bird-drift {
+  animation: rk-bird-drift 20s linear infinite;
+}
+
+/* Ultra-compact table cells: never wrap text, clip cleanly with ellipsis */
+.rk-compact-table td,
+.rk-compact-table th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.08;
+}
+
+.rk-cell-clip,
+.rk-cell-clip * {
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+  line-height: 1.1 !important;
+}
+
+.rk-cell-clip > * {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-med,
+  .animate-sun-pulse,
+  .animate-sunset-cycle,
+  .animate-moon-cycle,
+  .animate-star-twinkle,
+  .animate-ribbon-sky,
+  .animate-shooting-star,
+  .animate-bird-drift {
+    animation: none !important;
+  }
+}
